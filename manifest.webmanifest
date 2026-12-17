@@ -1,0 +1,16 @@
+{
+  "name": "Pixela — fotos de producto con IA",
+  "short_name": "Pixela",
+  "description": "Convierte fotos caseras de tus productos en fotos profesionales de catálogo.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f4",
+  "theme_color": "#ffffff",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
