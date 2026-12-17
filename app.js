@@ -100,7 +100,10 @@ async function callGemini(parts, ratio, signal, withConfig = true) {
   if (!r.ok) {
     const m = j.error?.message || `Error ${r.status}`;
     if (withConfig && r.status === 400 && /imageConfig|aspect/i.test(m)) return callGemini(parts, ratio, signal, false);
-    if (r.status === 429) throw new Error('Límite de uso alcanzado. Espera un minuto o revisa tu plan de Google AI.');
+    if (r.status === 429) {
+      if (/limit:\s*0\b|free_tier|FreeTier/i.test(m)) throw new Error('Tu clave de Google no tiene saldo para crear imágenes. Activa la facturación en aistudio.google.com (Ajustes → Facturación) y vuelve a intentarlo.');
+      throw new Error('Límite de uso de Google alcanzado. Espera un minuto y vuelve a intentarlo. (' + m.slice(0, 120) + ')');
+    }
     if (r.status === 400 && /API key/i.test(m)) throw new Error('La clave de API no es válida. Revísala en Ajustes.');
     throw new Error(m);
   }
